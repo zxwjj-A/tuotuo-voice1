@@ -1,0 +1,72 @@
+# .cursorrules — 拖拖汽车语音助手 AI 开发规范
+
+## 项目上下文
+
+- **项目名称**：拖拖 — 网页版汽车语音助手
+- **技术栈**：Next.js 16 (App Router) + React 19 + TypeScript 5 + Tailwind CSS 4 + shadcn/ui
+- **包管理器**：pnpm（禁止 npm/yarn）
+
+---
+
+## 核心规则
+
+### 1. 读取规范文件（必须）
+
+在编写任何代码前，必须阅读以下文件：
+- `PRD.md` — 产品需求文档
+- `architecture.md` — 架构设计
+- `coding-rules.md` — 编码规范
+- `ui-guidelines.md` — UI 设计规范
+- `todo.md` — 任务追踪看板
+
+### 2. 任务追踪（必须）
+
+- 每次开始工作前，先读取 `todo.md`
+- 找到第一个 `[ ]` 任务，仅开发这一项
+- 开发完成后标记为 `[/]`（待验收）
+- 等待用户确认"测试通过"后标记为 `[x]`
+- AI 无权自行将任务标记为 `[x]`
+
+### 3. 代码规范
+
+- TypeScript strict mode
+- 禁止隐式 any，禁止 as any
+- 所有函数参数必须标注类型
+- React 17+ 不需要 `import React from 'react'`
+- 使用 `'use client'` + useEffect + useState 避免 Hydration 问题
+- 禁止在 JSX 中直接使用 `typeof window`、`Date.now()`、`Math.random()`
+
+### 4. 状态管理
+
+- 全局状态：React Context（SettingsProvider）
+- 模块状态：useReducer + Context
+- 持久化：localStorage（通过 storage.ts 封装）
+- 禁止在 useState 初始化中读取 localStorage（会导致 Hydration mismatch）
+
+### 5. 日志规范
+
+- 使用 `logger.ts` 工具函数
+- 日志级别：error / warn / info / debug
+- 模块标记：[ASR] / [TTS] / [Chat] / [Conversation] / [Settings]
+- 生产环境仅保留 error / warn
+
+---
+
+## 开发流程
+
+1. **分析需求** → 读取 todo.md 找到第一个 `[ ]` 任务
+2. **读取规范** → 阅读 docs/ 下相关文档
+3. **编写代码** → 按编码规范实现
+4. **测试验证** → 运行 test_run（lint + ts-check + API 测试）
+5. **更新进度** → 标记 `[/]`，等待用户验收
+6. **确认完成** → 用户确认后标记 `[x]`
+
+---
+
+## 禁止事项
+
+- 禁止跳过任务顺序开发后续任务
+- 禁止自行将任务标记为 `[x]`
+- 禁止使用 npm 或 yarn
+- 禁止在 SSR 组件中使用 localStorage/window
+- 禁止 Mock 集成服务调用

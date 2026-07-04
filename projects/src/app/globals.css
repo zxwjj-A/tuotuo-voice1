@@ -1,0 +1,416 @@
+/**
+ * Design Tokens — 拖拖语音助手
+ *
+ * 本文件定义所有 Design Tokens，遵循 ui-guidelines.md 中定义的极光青蓝风格。
+ * 所有样式必须使用本文件定义的 Token，禁止硬编码颜色值。
+ *
+ * 视觉风格：极光青蓝 · 未来座舱
+ */
+
+/* 字体导入（使用 CN 域名优化国内访问） */
+@import 'https://fonts.googleapis.cn/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap';
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SECTION 1: Design Tokens 注册
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@theme inline {
+  /* ─── 背景色（深蓝黑基调）─── */
+  --color-bg-base: #080B14;         /* 页面底色（深海蓝黑） */
+  --color-bg-surface: #0F1420;      /* 卡片/气泡背景 */
+  --color-bg-elevated: #151B2B;     /* 浮层/弹窗背景 */
+  --color-bg-input: #0C1019;        /* 输入区域背景 */
+  --color-bg-overlay: rgba(0, 0, 0, 0.75); /* 全屏遮罩 */
+
+  /* ─── 品牌色（极光青）─── */
+  --color-cyan: #00D4FF;            /* 品牌主色 */
+  --color-cyan-bright: #33E0FF;     /* 亮色（光晕高光） */
+  --color-cyan-dim: #0099CC;        /* 暗色（弱化态） */
+  --color-cyan-deep: #006688;       /* 深色（背景融合） */
+
+  /* ─── 状态色（语音状态）─── */
+  --color-mint: #10B981;            /* listening（聆听） */
+  --color-mint-dim: #059669;
+  --color-violet: #7C3AED;          /* processing（思考） */
+  --color-violet-dim: #6D28D9;
+  --color-sky: #38BDF8;             /* speaking（播报） */
+  --color-sky-dim: #0EA5E9;
+
+  /* ─── 文字色 ─── */
+  --color-text-primary: #E8ECF4;    /* 主要文字（冷白） */
+  --color-text-secondary: #7A8599;  /* 次要文字（中灰） */
+  --color-text-muted: #4B5563;      /* 辅助文字（深灰） */
+  --color-text-on-cyan: #080B14;    /* 青色底上的文字 */
+
+  /* ─── 边框色 ─── */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-subtle: rgba(255, 255, 255, 0.04);
+
+  /* ─── 圆角 ─── */
+  --radius-sm: 0.5rem;              /* 8px */
+  --radius-md: 0.75rem;             /* 12px */
+  --radius-lg: 1rem;                /* 16px */
+  --radius-xl: 1.25rem;             /* 20px */
+  --radius-full: 9999px;            /* 全圆 */
+
+  /* ─── 字体 ─── */
+  --font-sans:
+    'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+
+  /* ─── 阴影（用于层级）─── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.15);
+
+  /* ─── 兼容 shadcn/ui 的变量映射 ─── */
+  --color-background: var(--color-bg-base);
+  --color-foreground: var(--color-text-primary);
+  --color-card: var(--color-bg-surface);
+  --color-card-foreground: var(--color-text-primary);
+  --color-popover: var(--color-bg-elevated);
+  --color-popover-foreground: var(--color-text-primary);
+  --color-primary: var(--color-cyan);
+  --color-primary-foreground: var(--color-text-on-cyan);
+  --color-secondary: var(--color-bg-elevated);
+  --color-secondary-foreground: var(--color-text-primary);
+  --color-muted: var(--color-bg-surface);
+  --color-muted-foreground: var(--color-text-secondary);
+  --color-accent: var(--color-cyan);
+  --color-accent-foreground: var(--color-text-on-cyan);
+  --color-destructive: #EF4444;
+  --color-border: var(--border);
+  --color-input: var(--color-bg-input);
+  --color-ring: var(--color-cyan);
+
+  /* ─── 圆角兼容 ─── */
+  --radius: var(--radius-lg);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SECTION 2: 深色主题（默认强制深色）
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* 拖拖强制深色模式，无浅色主题 */
+:root,
+.dark {
+  /* 背景系统 */
+  --background: #080B14;
+  --foreground: #E8ECF4;
+  --card: #0F1420;
+  --card-foreground: #E8ECF4;
+  --popover: #151B2B;
+  --popover-foreground: #E8ECF4;
+
+  /* 品牌色 */
+  --primary: #00D4FF;
+  --primary-foreground: #080B14;
+  --secondary: #151B2B;
+  --secondary-foreground: #E8ECF4;
+
+  /* 辅助色 */
+  --muted: #0F1420;
+  --muted-foreground: #7A8599;
+  --accent: #00D4FF;
+  --accent-foreground: #080B14;
+  --destructive: #EF4444;
+
+  /* 边框 */
+  --border: rgba(255, 255, 255, 0.08);
+  --input: #0C1019;
+  --ring: #00D4FF;
+
+  /* 状态色（语音交互） */
+  --mint: #10B981;
+  --violet: #7C3AED;
+  --sky: #38BDF8;
+
+  /* 图表色（保留 shadcn/ui 兼容） */
+  --chart-1: #00D4FF;
+  --chart-2: #10B981;
+  --chart-3: #7C3AED;
+  --chart-4: #38BDF8;
+  --chart-5: #0099CC;
+
+  /* Sidebar（保留 shadcn/ui 兼容） */
+  --sidebar: #0F1420;
+  --sidebar-foreground: #E8ECF4;
+  --sidebar-primary: #00D4FF;
+  --sidebar-primary-foreground: #080B14;
+  --sidebar-accent: #151B2B;
+  --sidebar-accent-foreground: #E8ECF4;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #00D4FF;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SECTION 3: 基础样式层
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* 强制深色模式 */
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply text-text-primary font-sans antialiased;
+    /* 深空蓝渐变背景 - 未来感车载风格 */
+    background: linear-gradient(135deg, #0A0E1A 0%, #0F1828 50%, #0A1628 100%);
+    min-height: 100vh;
+    /* 禁止文字选择（驾驶场景安全） */
+    user-select: none;
+    /* 禁止长按弹出菜单 */
+    -webkit-touch-callout: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SECTION 4: 发光效果（状态传达核心）
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* 极光青发光（idle / 默认） */
+.glow-cyan {
+  box-shadow:
+    0 0 20px rgba(0, 212, 255, 0.3),
+    0 0 40px rgba(0, 212, 255, 0.15),
+    inset 0 0 15px rgba(0, 212, 255, 0.1);
+}
+
+/* 薄荷绿发光（listening） */
+.glow-mint {
+  box-shadow:
+    0 0 20px rgba(16, 185, 129, 0.4),
+    0 0 40px rgba(16, 185, 129, 0.2),
+    inset 0 0 15px rgba(16, 185, 129, 0.15);
+}
+
+/* 紫色发光（processing） */
+.glow-violet {
+  box-shadow:
+    0 0 20px rgba(124, 58, 237, 0.35),
+    0 0 40px rgba(124, 58, 237, 0.15),
+    inset 0 0 15px rgba(124, 58, 237, 0.1);
+}
+
+/* 天蓝发光（speaking） */
+.glow-sky {
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.35),
+    0 0 40px rgba(56, 189, 248, 0.15),
+    inset 0 0 15px rgba(56, 189, 248, 0.1);
+}
+
+/* 微弱发光（非激活态） */
+.glow-subtle {
+  box-shadow:
+    0 0 10px rgba(0, 212, 255, 0.15),
+    inset 0 0 8px rgba(0, 212, 255, 0.05);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SECTION 5: 语音按钮样式
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* 语音按钮基础样式 */
+.voice-button {
+  @apply relative w-20 h-20 rounded-full flex items-center justify-center;
+  @apply bg-bg-surface border-2 border-cyan/30;
+  transition: all 0.15s ease-out;
+}
+
+/* 聆听态 */
+.voice-button--listening {
+  @apply border-mint;
+  box-shadow:
+    0 0 25px rgba(16, 185, 129, 0.5),
+    0 0 50px rgba(16, 185, 129, 0.25),
+    inset 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+/* 思考态 */
+.voice-button--processing {
+  @apply border-violet;
+  box-shadow:
+    0 0 25px rgba(124, 58, 237, 0.45),
+    0 0 50px rgba(124, 58, 237, 0.2),
+    inset 0 0 20px rgba(124, 58, 237, 0.15);
+}
+
+/* 播报态 */
+.voice-button--speaking {
+  @apply border-sky;
+  box-shadow:
+    0 0 25px rgba(56, 189, 248, 0.45),
+    0 0 50px rgba(56, 189, 248, 0.2),
+    inset 0 0 20px rgba(56, 189, 248, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SECTION 6: 消息气泡样式
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* 用户消息气泡 */
+.message-bubble--user {
+  @apply bg-cyan text-text-on-cyan rounded-xl px-4 py-3 max-w-[80%];
+  @apply ml-auto mr-4; /* 右侧对齐 */
+}
+
+/* 助手消息气泡 */
+.message-bubble--assistant {
+  @apply text-text-primary px-4 py-3 max-w-[80%];
+  @apply mr-auto ml-4; /* 左侧对齐 */
+  /* 玻璃拟态效果 - 未来感车载风格 */
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  border-bottom-left-radius: 0.25rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* 流式光标 */
+.streaming-cursor::after {
+  content: '';
+  @apply inline-block w-0.5 h-5 bg-cyan ml-0.5;
+  animation: cursor-blink 0.5s infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SECTION 7: 波形动画
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* 波形条基础 */
+.waveform-bar {
+  @apply w-1 h-8 rounded-full;
+  @apply bg-cyan/60;
+  transition: height 0.1s ease-out;
+}
+
+/* 波形条激活态 */
+.waveform-bar--active {
+  @apply bg-mint;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SECTION 8: 状态栏样式
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.status-bar {
+  @apply fixed bottom-0 left-0 right-0 h-8;
+  @apply bg-bg-base/90 backdrop-blur-sm;
+  @apply flex items-center justify-center;
+  @apply text-text-secondary text-sm;
+}
+
+.status-bar--listening {
+  @apply text-mint;
+}
+
+.status-bar--processing {
+  @apply text-violet;
+}
+
+.status-bar--speaking {
+  @apply text-sky;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SECTION 9: 辅助工具类
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* 安全区域底部内边距（移动端） */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* 隐藏滚动条但保留滚动功能 */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* 触摸操作优化 */
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SECTION 10: 呼吸光晕动画
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes breathe-glow {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(0, 212, 255, 0.4),
+      0 0 40px rgba(0, 212, 255, 0.2),
+      0 0 60px rgba(0, 212, 255, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(0, 212, 255, 0.6),
+      0 0 60px rgba(0, 212, 255, 0.4),
+      0 0 90px rgba(0, 212, 255, 0.2);
+  }
+}
+
+.voice-button--breathing {
+  animation: breathe-glow 2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SECTION 11: 减弱动效（无障碍）
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.15s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+
+  /* 波形动画降级为静态 */
+  .waveform-bar {
+    animation: none !important;
+  }
+
+  /* 光标闪烁降级为静态 */
+  .streaming-cursor::after {
+    animation: none !important;
+    opacity: 1;
+  }
+}

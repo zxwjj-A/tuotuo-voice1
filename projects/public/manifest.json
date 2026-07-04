@@ -1,0 +1,27 @@
+{
+  "name": "拖拖 - 汽车语音助手",
+  "short_name": "拖拖",
+  "description": "你的智能汽车语音助手，支持语音交互、导航查询、天气播报等功能",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f1a",
+  "theme_color": "#00D4FF",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "navigation"],
+  "lang": "zh-CN",
+  "dir": "ltr"
+}
